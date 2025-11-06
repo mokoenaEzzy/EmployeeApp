@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Couple Compatibility Quiz</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap');
+
+        :root {
+            --primary-color: #ff6f61; /* Coral */
+            --secondary-color: #4a4e69; /* Dark Slate Blue */
+            --accent-color: #ffe066; /* Light Yellow */
+            --background-light: #f4f4f8; /* Off White */
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --border-color: #dddddd;
+            --shadow-light: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--background-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: var(--text-light);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px var(--shadow-light);
+            width: 100%;
+            max-width: 800px;
+            padding: 40px;
+            box-sizing: border-box;
+            animation: fadeIn 1s ease-out;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: var(--secondary-color);
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 2.5em;
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .description {
+            text-align: center;
+            color: var(--secondary-color);
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .quiz-section {
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 25px;
+            background-color: #fcfcfc;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-section:hover {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            transform: translateY(-3px);
+        }
+
+        .quiz-section h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        .question {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .question:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .question p {
+            font-weight: 600;
+            color: var(--secondary-color);
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .question p::before {
+            content: counter(question-counter) ". ";
+            counter-increment: question-counter;
+            color: var(--primary-color);
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            background-color: var(--text-light);
+            font-size: 1em;
+        }
+
+        .options label:hover {
+            background-color: #fff3e6;
+            border-color: var(--primary-color);
+        }
+
+        .options input[type="radio"] {
+            margin-right: 12px;
+            accent-color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        .options input[type="radio"]:checked + span {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .button-group {
+            text-align: center;
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 10px rgba(255, 111, 97, 0.3);
+        }
+
+        button:hover {
+            background-color: #e05e50;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        button#resetBtn {
+            background-color: var(--secondary-color);
+            box-shadow: 0 4px 10px rgba(74, 78, 105, 0.3);
+        }
+
+        button#resetBtn:hover {
+            background-color: #3f425b;
+        }
+
+        #results {
+            margin-top: 30px;
+            padding: 30px;
+            background-color: #fff8f8;
+            border: 1px solid var(--primary-color);
+            border-radius: 12px;
+            text-align: center;
+            font-size: 1.2em;
+            color: var(--secondary-color);
+            display: none; /* Hidden by default */
+            animation: slideInUp 0.5s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #results h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        #compatibilityScore {
+            font-weight: 700;
+            font-size: 2.5em;
+            color: var(--primary-color);
+            margin: 15px 0;
+            display: block;
+        }
+
+        #compatibilityMessage {
+            font-style: italic;
+            margin-top: 20px;
+            color: var(--secondary-color);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #888;
+            font-size: 0.9em;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+                margin: 15px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .description {
+                font-size: 1em;
+            }
+
+            .quiz-section {
+                padding: 20px;
+            }
+
+            .quiz-section h2 {
+                font-size: 1.5em;
+            }
+
+            .question p {
+                font-size: 1em;
+            }
+
+            .options label {
+                font-size: 0.95em;
+                padding: 10px 12px;
+            }
+
+            .button-group {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            button {
+                width: 100%;
+                padding: 12px 20px;
+                font-size: 1em;
+            }
+
+            #results {
+                padding: 20px;
+                font-size: 1.1em;
+            }
+
+            #results h3 {
+                font-size: 1.8em;
+            }
+
+            #compatibilityScore {
+                font-size: 2em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .quiz-section h2 {
+                font-size: 1.3em;
+            }
+
+            .options label {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Are You Compatible?</h1>
+            <p class="description">Discover how well you and your partner align on key aspects of a relationship. Answer honestly for the most accurate insights!</p>
+        </header>
+
+        <main id="quizForm">
+            <div class="quiz-section">
+                <h2>Lifestyle & Values</h2>
+                <div class="question" style="counter-reset: question-counter 0;">
+                    <p>How do you prefer to spend your free time?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="10"> <span>Adventurous activities and exploring new places</span></label>
+                        <label><input type="radio" name="q1" value="7"> <span>Socializing with friends and family</span></label>
+                        <label><input type="radio" name="q1" value="4"> <span>Quiet evenings at home, reading or watching movies</span></label>
+                        <label><input type="radio" name="q1" value="1"> <span>Focusing on personal hobbies and self-improvement</span></label>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>What's your approach to finances?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="10"> <span>Strategic saving and investing for the future</span></label>
+                        <label><input type="radio" name="q2" value="7"> <span>Balanced spending and saving, enjoying life</span></label>
+                        <label><input type="radio" name="q2" value="4"> <span>Spontaneous spending, living in the moment</span></label>
+                        <label><input type="radio" name="q2" value="1"> <span>Preferring not to think about money too much</span></label>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>How important is career ambition to you?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q3" value="10"> <span>Extremely important, a core part of my identity</span></label>
+                        <label><input type="radio" name="q3" value="7"> <span>Important, but not at the expense of personal life</span></label>
+                        <label><input type="radio" name="q3" value="4"> <span>Moderately important, I value stability</span></label>
+                        <label><input type="radio" name="q3" value="1"> <span>Not a major focus, I prioritize other aspects of life</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-section">
+                <h2>Communication & Emotions</h2>
+                <div class="question" style="counter-reset: question-counter 3;">
+                    <p>How do you handle disagreements?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q4" value="10"> <span>Directly and openly, seeking a resolution together</span></label>
+                        <label><input type="radio" name="q4" value="7"> <span>Calmly, after taking some time to process my thoughts</span></label>
+                        <label><input type="radio" name="q4" value="4"> <span>Avoid confrontation, hoping it resolves itself</span></label>
+                        <label><input type="radio" name="q4" value="1"> <span>Can become emotional or withdraw</span></label>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>How do you express affection?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q5" value="10"> <span>Through words of affirmation and physical touch</span></label>
+                        <label><input type="radio" name="q5" value="7"> <span>By doing acts of service and spending quality time</span></label>
+                        <label><input type="radio" name="q5" value="4"> <span>With small gifts and thoughtful gestures</span></label>
+                        <label><input type="radio" name="q5" value="1"> <span>It's not something I'm very expressive about</span></label>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>How important is emotional support from your partner?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q6" value="10"> <span>Essential for my well-being and happiness</span></label>
+                        <label><input type="radio" name="q6" value="7"> <span>Very important, I value a strong emotional connection</span></label>
+                        <label><input type="radio" name="q6" value="4"> <span>Moderately important, I can mostly handle things myself</span></label>
+                        <label><input type="radio" name="q6" value="1"> <span>Not a primary need, I'm quite independent</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-section">
+                <h2>Future & Goals</h2>
+                <div class="question" style="counter-reset: question-counter 6;">
+                    <p>What are your thoughts on having children?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q7" value="10"> <span>Definitely want children, it's a priority</span></label>
+                        <label><input type="radio" name="q7" value="7"> <span>Open to it, but not a deal-breaker</span></label>
+                        <label><input type="radio" name="q7" value="4"> <span>Undecided or leaning towards not having them</span></label>
+                        <label><input type="radio" name="q7" value="1"> <span>Prefer not to have children</span></label>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>How do you envision your long-term future (e.g., retirement, travel)?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q8" value="10"> <span>Detailed plans for travel, hobbies, and family time</span></label>
+                        <label><input type="radio" name="q8" value="7"> <span>General ideas, open to exploring options with a partner</span></label>
+                        <label><input type="radio" name="q8" value="4"> <span>Not something I've thought about much yet</span></label>
+                        <label><input type="radio" name="q8" value="1"> <span>Living day-by-day, no specific long-term vision</span></label>
+                    </div>
+                </div>
+                <div class="question">
+                    <p>How important is personal growth and continuous learning to you?</p>
+                    <div class="options">
+                        <label><input type="radio" name="q9" value="10"> <span>Extremely important, I'm always seeking to improve</span></label>
+                        <label><input type="radio" name="q9" value="7"> <span>Important, I like to learn new things occasionally</span></label>
+                        <label><input type="radio" name="q9" value="4"> <span>Moderately important, but not a constant focus</span></label>
+                        <label><input type="radio" name="q9" value="1"> <span>Not a big priority, I'm comfortable as I am</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button type="button" onclick="calculateCompatibility()">Calculate Compatibility</button>
+                <button type="button" id="resetBtn" onclick="resetQuiz()">Reset Quiz</button>
+            </div>
+        </main>
+
+        <section id="results">
+            <h3>Your Compatibility Score:</h3>
+            <span id="compatibilityScore">0%</span>
+            <p id="compatibilityMessage"></p>
+        </section>
+
+        <footer>
+            <p>&copy; 2023 Couple Compatibility Quiz. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        function calculateCompatibility() {
+            const form = document.getElementById('quizForm');
+            const questions = form.querySelectorAll('.question');
+            let totalScore = 0;
+            let answeredQuestions = 0;
+
+            questions.forEach((question, index) => {
+                const selectedOption = question.querySelector(`input[name="q${index + 1}"]:checked`);
+                if (selectedOption) {
+                    totalScore += parseInt(selectedOption.value);
+                    answeredQuestions++;
+                }
+            });
+
+            const resultsSection = document.getElementById('results');
+            const compatibilityScoreElement = document.getElementById('compatibilityScore');
+            const compatibilityMessageElement = document.getElementById('compatibilityMessage');
+
+            if (answeredQuestions === questions.length) {
+                const maxPossibleScore = questions.length * 10; // Each question max 10 points
+                const compatibilityPercentage = Math.round((totalScore / maxPossibleScore) * 100);
+
+                compatibilityScoreElement.textContent = `${compatibilityPercentage}%`;
+                resultsSection.style.display = 'block'; // Show results
+
+                let message = "";
+                if (compatibilityPercentage >= 80) {
+                    message = "Excellent! You two share a strong connection and align on many core values. Keep nurturing that bond!";
+                } else if (compatibilityPercentage >= 60) {
+                    message = "Very Compatible! You have a solid foundation with good alignment. Open communication can bridge any minor gaps.";
+                } else if (compatibilityPercentage >= 40) {
+                    message = "Moderately Compatible. You have some differences, which can be exciting! Focus on understanding and respecting each other's perspectives.";
+                } else {
+                    message = "Opportunities for Growth. While you have significant differences, every relationship is a journey. Explore these areas through honest dialogue.";
+                }
+                compatibilityMessageElement.textContent = message;
+
+                // Scroll to results
+                resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            } else {
+                alert('Please answer all questions to get your compatibility score!');
+                resultsSection.style.display = 'none'; // Hide results if not all answered
+            }
+        }
+
+        function resetQuiz() {
+            const form = document.getElementById('quizForm');
+            form.reset(); // Resets all form elements
+            document.getElementById('results').style.display = 'none'; // Hide results
+            document.getElementById('compatibilityScore').textContent = '0%';
+            document.getElementById('compatibilityMessage').textContent = '';
+        }
+    </script>
+</body>
+</html>
